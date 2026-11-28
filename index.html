@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hekim Lokman | Acılı Şalgam Suyu</title>
+<meta name="description" content="Hekim Lokman acılı şalgam suyu. Lezzetin zirvesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#1a0a25; --violet:#4b1768; --juice:#7a2a8f; --gold:#d6a83c; --cream:#f3e9d2; --chili:#c93a22;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--cream);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1.4rem}
+.brand{font:1.15rem var(--serif);color:var(--gold);text-decoration:none}
+nav a{margin-left:1.5rem;text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--gold)}
+
+.hero{min-height:100svh;display:grid;align-items:center;
+  background:radial-gradient(ellipse 45% 55% at 72% 55%,var(--violet),transparent 70%),var(--base);padding-block:6rem 3rem}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+h1{font:clamp(2.8rem,8.2vw,6.4rem)/.98 var(--serif);color:var(--gold);letter-spacing:-.01em;animation:fade 1s .5s both}
+.lead{max-width:30rem;margin-top:1.6rem;font-size:1.2rem;animation:fade 1s .7s both}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;animation:fade 1s .9s both}
+.btn{display:inline-block;padding:.85rem 1.6rem;border:1.5px solid var(--gold);border-radius:999px;text-decoration:none;font-weight:500}
+.btn.main{background:var(--gold);color:var(--base)}
+.btn:hover{background:var(--cream);border-color:var(--cream);color:var(--base)}
+.bottle{width:min(100%,300px);justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+section{padding-block:5.5rem}
+h2{font:clamp(1.9rem,4.5vw,3rem)/1.1 var(--serif);color:var(--gold);margin-bottom:1.2rem}
+.product{background:var(--violet)}
+.product .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.product p{max-width:34rem}
+dl div{padding:1.1rem 0 1.1rem 1.2rem;border-left:3px solid var(--gold)}
+dl div+div{margin-top:.6rem}
+dl div:nth-child(2){border-color:var(--chili)}
+dt{font:1.2rem var(--serif);color:var(--cream)}
+dd{opacity:.85}
+.serve p{max-width:38rem}
+.contact{background:var(--cream);color:var(--base);text-align:left}
+.contact h2{color:var(--violet)}
+.contact .btn{border-color:var(--violet);color:var(--violet)}
+.contact .btn.main{background:var(--violet);color:var(--cream)}
+.contact .btn:hover{background:var(--base);border-color:var(--base);color:var(--cream)}
+footer{padding-block:2rem;text-align:center;font-size:.9rem;opacity:.7}
+footer.maker{display:flex;align-items:center;justify-content:center;gap:.4rem}
+footer.maker .badge{width:1.15em;height:1.15em;object-fit:contain;flex:none}
+
+
+.band{background:var(--gold);color:var(--base);padding-block:1.1rem;overflow:hidden;white-space:nowrap}
+.band p{font:1.05rem var(--serif);letter-spacing:.12em;text-align:center;white-space:normal}
+.band span{margin-inline:.9rem;opacity:.55}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.card{padding:1.4rem 1.2rem;border:1.5px solid rgba(214,168,60,.4);border-radius:18px;background:rgba(75,23,104,.35)}
+.card b{display:block;font:1.25rem var(--serif);color:var(--gold);margin-bottom:.3rem}
+.card small{font-size:.95rem;opacity:.8}
+.steps-sec{background:#2a1038}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem;counter-reset:s}
+.steps li{counter-increment:s;padding:1.6rem 1.4rem;border-radius:18px;background:var(--base)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--gold);color:var(--base);font:1.15rem var(--serif);margin-bottom:.9rem}
+.steps b{display:block;font:1.2rem var(--serif);margin-bottom:.3rem}
+.steps span{opacity:.85}
+.faq details{border-bottom:1px solid rgba(214,168,60,.3);padding:1.1rem 0;max-width:46rem}
+.faq summary{cursor:pointer;font:1.2rem var(--serif);color:var(--cream);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:.7rem;opacity:.88}
+.bayi{background:linear-gradient(135deg,var(--violet),var(--juice));text-align:center}
+.bayi h2{color:var(--cream)}
+.bayi p{max-width:34rem;margin-inline:auto}
+.bayi .btns{justify-content:center}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  nav a{font-size:.9rem}
+}
+
+@media (max-width:760px){
+  .hero .wrap,.product .wrap{grid-template-columns:1fr}
+  .bottle{width:200px;order:-1}
+  .hero{padding-top:7rem}
+  nav a{margin-left:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1,.lead,.btns,.bottle{animation:none}
+}
+
+/* ===== iPhone tarzı animasyonlar ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+.prog{position:fixed;inset:0 0 auto;height:3px;z-index:20;background:linear-gradient(90deg,var(--gold),var(--cream));transform:scaleX(0);transform-origin:0 50%}
+header{position:fixed;transition:background .5s var(--ease),box-shadow .5s var(--ease);animation:down 1s var(--ease) both}
+header .wrap{transition:padding .5s var(--ease)}
+header.scrolled{background:rgba(26,10,37,.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(214,168,60,.18)}
+header.scrolled .wrap{padding-block:.8rem}
+nav a{transition:opacity .3s,color .3s}
+@keyframes down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes titleIn{from{opacity:0;transform:translateY(50px) scale(.96);filter:blur(14px);letter-spacing:.05em}to{opacity:1;transform:none;filter:none;letter-spacing:-.01em}}
+@keyframes float{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:0 -16px;rotate:1.2deg}}
+@keyframes bub{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.1);opacity:0}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+h1{animation:titleIn 1.3s var(--ease) .4s both}
+h1+h1{animation-delay:.6s}
+.lead{animation:up 1.1s var(--ease) .85s both}
+.hero .btns{animation:up 1.1s var(--ease) 1.05s both}
+.bub{position:absolute;bottom:-80px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(214,168,60,.12) 55%,transparent 72%);border:1px solid rgba(214,168,60,.25);
+  animation:bub var(--t) linear var(--dl) infinite}
+.stage{width:min(100%,300px);justify-self:center;will-change:transform}
+.bottle{width:100%;display:block;animation:rise 1.4s var(--ease) .3s both,float 6s ease-in-out 1.7s infinite}
+
+.band{padding-block:1.1rem}
+.band .track{display:inline-flex;width:max-content;animation:mq 26s linear infinite}
+.band p{flex:none;padding-inline:0;white-space:nowrap}
+
+.rv{opacity:0;transform:translateY(34px) scale(.98);filter:blur(7px);
+  transition:opacity .9s var(--ease) var(--d,0ms),transform 1s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+.btn{transition:transform .45s var(--spring),background .3s,color .3s,border-color .3s,box-shadow .4s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.btn:active{transform:scale(.94);transition-duration:.12s}
+.card.in,.steps li.in,dl div.in{transition:transform .55s var(--spring),border-color .3s,box-shadow .5s}
+.card:hover{transform:translateY(-8px) scale(1.03);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.steps li:hover{transform:translateY(-6px)}
+.steps li::before{transition:transform .6s var(--spring)}
+.steps li:hover::before{transform:scale(1.18) rotate(-8deg)}
+.faq summary::after{transition:transform .4s var(--spring)}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details[open] p{animation:drop .5s var(--ease)}
+.bayi{background-size:200% 200%;animation:shift 9s ease-in-out infinite alternate}
+@keyframes shift{from{background-position:0 0}to{background-position:100% 100%}}
+
+@media (max-width:760px){
+  .stage{width:200px;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .bub{display:none}
+  .prog{display:none}
+}
+
+/* ===== Abartılı hareket + iOS cam tuşlar ===== */
+@keyframes titleIn{from{opacity:0;transform:translateY(120px) scale(.82);filter:blur(22px);letter-spacing:.16em}to{opacity:1;transform:none;filter:none;letter-spacing:-.01em}}
+@keyframes up{from{opacity:0;transform:translateY(90px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(260px) rotate(-16deg) scale(.65)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -32px;rotate:3deg}}
+@keyframes jelly{0%{transform:scale(1)}25%{transform:scale(1.22,.82)}45%{transform:scale(.88,1.16)}65%{transform:scale(1.1,.94)}85%{transform:scale(.98,1.03)}100%{transform:translateY(-5px) scale(1.07)}}
+@keyframes blob{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.35)}}
+.band .track{animation-duration:15s}
+.bub{animation-duration:calc(var(--t)*.7)}
+
+.rv{opacity:0;transform:translateY(90px) scale(.86);filter:blur(12px);
+  transition:opacity .8s ease var(--d,0ms),transform 1.25s var(--spring) var(--d,0ms),filter .8s ease var(--d,0ms)}
+section h2.rv{transform:translateX(-80px) scale(.9)}
+.card.rv,.steps li.rv{transform:translateY(110px) scale(.7) rotate(-5deg)}
+.card.rv:nth-child(even),.steps li.rv:nth-child(even){transform:translateY(110px) scale(.7) rotate(5deg)}
+.rv.in{opacity:1;transform:none;filter:none}
+.card:hover{transform:translateY(-16px) scale(1.06) rotate(-1.5deg)}
+.steps li:hover{transform:translateY(-12px) scale(1.04)}
+
+/* cam tuşlar */
+.btn,.btn.main{position:relative;overflow:hidden;border-radius:999px;padding:.95rem 1.9rem;color:#fff;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.1),0 10px 28px rgba(0,0,0,.28);
+  text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.btn.main{background:rgba(214,168,60,.4);border-color:rgba(255,230,160,.6)}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+.btn:hover,.btn.main:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55);color:#fff;animation:jelly .65s var(--ease) forwards}
+.btn.main:hover{background:rgba(214,168,60,.55)}
+.btn:hover::after{transform:translateX(130%)}
+.btn:active{animation:none;transform:scale(.85);transition-duration:.1s}
+
+.contact{position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:1}
+.contact::before,.contact::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);z-index:0;animation:blob 7s ease-in-out infinite alternate}
+.contact::before{width:260px;height:260px;left:-60px;top:20%;background:rgba(122,42,143,.55)}
+.contact::after{width:220px;height:220px;right:-40px;bottom:5%;background:rgba(214,168,60,.65);animation-delay:-3s}
+.contact .btn,.contact .btn.main{color:var(--violet);background:rgba(75,23,104,.12);border-color:rgba(75,23,104,.38);text-shadow:none;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 10px 24px rgba(75,23,104,.22)}
+.contact .btn.main{color:#fff;background:rgba(75,23,104,.72)}
+.contact .btn:hover,.contact .btn.main:hover{color:var(--violet);background:rgba(75,23,104,.2);border-color:rgba(75,23,104,.6)}
+.contact .btn.main:hover{color:#fff;background:rgba(75,23,104,.85)}
+
+nav a{padding:.45rem 1rem;border-radius:999px;margin-left:.25rem;border:1px solid transparent;transition:background .3s,border-color .3s,transform .4s var(--spring),color .3s}
+nav a:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:scale(1.1)}
+@media (max-width:760px){
+  nav a{padding:.35rem .7rem;font-size:.85rem;margin-left:.1rem}
+  nav a:nth-child(2),nav a:nth-child(4){display:none}
+  .brand{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.btn:hover{animation:none!important}.contact::before,.contact::after{animation:none!important}}
+
+/* ===== Düzeltme: kartlar eğri kalıyordu + dokununca büyüme ===== */
+.card.rv.in:nth-child(n),.steps li.rv.in:nth-child(n){transform:none}
+.card.rv.in:nth-child(n):hover,.steps li.rv.in:nth-child(n):hover{transform:translateY(-10px) scale(1.04)}
+.card,.steps li,dl>div{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dim{position:fixed;inset:0;z-index:40;background:rgba(10,3,16,.55);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.dim.on{opacity:1;pointer-events:auto}
+.popped{z-index:50!important;border-color:var(--gold)!important;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1.5px rgba(214,168,60,.6)!important}
+.card.popped{background:rgba(42,16,56,.96)}
+dl>div.popped{background:#2a1038;border-radius:18px;padding-right:1.2rem}
+.card.rv.in.popped:nth-child(n),.steps li.rv.in.popped:nth-child(n),dl>div.rv.in.popped{transition:transform .7s var(--spring),box-shadow .5s}
+</style>
+</head>
+<body>
+
+<div class="prog"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Hekim Lokman</a>
+    <nav><a href="#urun">Ürün</a><a href="#yaninda">Yanına</a><a href="#nasil">Sipariş</a><a href="#sss">SSS</a><a href="#siparis">İletişim</a></nav>
+  </div>
+</header>
+
+
+<main>
+<div class="hero">
+  <i class="bub" style="--s:46px;--l:8%;--t:11s;--dl:0s"></i><i class="bub" style="--s:22px;--l:22%;--t:8s;--dl:2s"></i><i class="bub" style="--s:64px;--l:38%;--t:14s;--dl:4s"></i><i class="bub" style="--s:30px;--l:58%;--t:9s;--dl:1s"></i><i class="bub" style="--s:52px;--l:76%;--t:12s;--dl:3s"></i><i class="bub" style="--s:18px;--l:90%;--t:7s;--dl:5s"></i>
+  <div class="wrap">
+    <div>
+      <h1>LEZZETİN ZİRVESİ</h1>
+      <h1>DOĞAL-FERAH-NEFİS</h1>
+      <p class="lead">Hekim Lokman acılı şalgam suyu. Buz gibi içilir, sofranın yanına yakışır.</p>
+      <div class="btns">
+        <a class="btn main" href="#siparis">Sipariş ver</a>
+        <a class="btn" href="#urun">Ürünü gör</a>
+      </div>
+    </div>
+
+    <div class="stage"><svg class="bottle" viewBox="0 0 200 510" role="img" aria-label="Hekim Lokman şalgam suyu şişesi">
+      <defs>
+        <linearGradient id="juice" x1="0" x2="1">
+          <stop offset="0" stop-color="#5a1a78"/><stop offset=".5" stop-color="#8a34a3"/><stop offset="1" stop-color="#4b1768"/>
+        </linearGradient>
+        <clipPath id="glass"><path id="shape" d="M86 44V120C86 160 40 170 40 220V470Q40 492 62 492H138Q160 492 160 470V220C160 170 114 160 114 120V44Z"/></clipPath>
+      </defs>
+      <rect x="82" y="10" width="36" height="34" rx="5" fill="#5a1a78"/>
+      <rect x="82" y="10" width="36" height="6" rx="3" fill="#7a2a8f"/>
+      <use href="#shape" fill="#2a1038" stroke="#d6a83c" stroke-opacity=".35"/>
+      <g clip-path="url(#glass)">
+        <rect x="30" y="112" width="140" height="390" fill="url(#juice)"/>
+        <rect x="40" y="270" width="120" height="150" fill="#150a1d"/>
+        <rect x="40" y="270" width="120" height="150" fill="none" stroke="#d6a83c" stroke-width="2"/>
+        <path d="M82 306L86 289L93 299L100 285L107 299L114 289L118 306Z" fill="#d6a83c"/>
+        <rect x="82" y="306" width="36" height="4" fill="#d6a83c"/>
+        <text x="100" y="332" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="12.5" fill="#d6a83c" textLength="102" lengthAdjust="spacingAndGlyphs">HEKİM LOKMAN</text>
+        <text x="100" y="352" text-anchor="middle" font-family="Outfit,sans-serif" font-size="14" fill="#f3e9d2">Şalgam Suyu</text>
+        <text x="100" y="368" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" letter-spacing="2" fill="#d6a83c">ACILI</text>
+        <circle cx="92" cy="395" r="9" fill="#8a34a3"/><circle cx="110" cy="397" r="8" fill="#a24bb8"/>
+        <path d="M92 386q-4-9 2-12M110 389q2-9 8-10" stroke="#7bbf5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <g fill="#fff" fill-opacity=".35">
+          <circle cx="58" cy="150" r="1.8"/><circle cx="144" cy="190" r="2"/><circle cx="66" cy="235" r="1.5"/>
+          <circle cx="140" cy="440" r="1.8"/><circle cx="56" cy="455" r="2"/><circle cx="125" cy="255" r="1.4"/>
+        </g>
+        <path d="M54 210V460" stroke="#fff" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg></div>
+  </div>
+</div>
+
+<div class="band" aria-hidden="true"><div class="track"><p>LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> </p><p>LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> LEZZETİN ZİRVESİ <span>✦</span> DOĞAL <span>✦</span> FERAH <span>✦</span> NEFİS <span>✦</span> </p></div></div>
+
+<section class="product" id="urun">
+  <div class="wrap">
+    <div>
+      <h2>Acılı şalgam suyu</h2>
+      <p>Mor şalgamın tanıdık ekşi tadı, acı biberin yanışıyla bir araya geliyor. Tek yudumda doyuran, sofradan eksik olmayan bir içecek.</p>
+    </div>
+    <dl>
+      <div><dt>Doğal ve lezzetli</dt><dd>Etiketindeki söz bu: şalgamın kendi tadı öne çıkıyor.</dd></div>
+      <div><dt>Acılı</dt><dd>Acı sevenler için, tadı baskılamadan.</dd></div>
+      <div><dt>Soğuk servis</dt><dd>Buzlu bardakta ya da buz gibi şişeden.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="serve" id="yaninda">
+  <div class="wrap">
+    <h2>Sofrada yanına ne gider?</h2>
+    <p>Adana kebap, lahmacun, kuru fasulye ve pilav yanında şalgam suyu en çok yakıştığı yerde. Yağlı yemeğin ardından ağzı toparlar.</p>
+    <div class="cards">
+      <div class="card"><b>Adana kebap</b><small>Acı acıyı keser, ağız ferahlar.</small></div>
+      <div class="card"><b>Lahmacun</b><small>Sıcak sıcak, yanında buz gibi bir bardak.</small></div>
+      <div class="card"><b>Kuru fasulye</b><small>Pilavla birlikte klasik üçlü.</small></div>
+      <div class="card"><b>Pilav</b><small>Sade ya da yanında ne varsa, hep yakışır.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="nasil">
+  <div class="wrap">
+    <h2>Nasıl sipariş verilir?</h2>
+    <ol class="steps">
+      <li><b>Bize yaz</b><span>Instagram’dan ya da WhatsApp’tan mesaj at.</span></li>
+      <li><b>Adedini söyle</b><span>Kaç şişe istediğini ve adresini ilet.</span></li>
+      <li><b>Buz gibi iç</b><span>Siparişin gelince soğuk servis et, tadını çıkar.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="sss">
+  <div class="wrap">
+    <h2>Sık sorulanlar</h2>
+    <details><summary>Nasıl sipariş verebilirim?</summary><p>Instagram’dan, WhatsApp’tan ya da e-postayla bize yazman yeterli.</p></details>
+    <details><summary>Nasıl servis edilir?</summary><p>Buz gibi soğuk, buzlu bardakta ya da doğrudan şişeden içilir.</p></details>
+    <details><summary>Yanında ne gider?</summary><p>Adana kebap, lahmacun, kuru fasulye ve pilav en çok yakışanlar.</p></details>
+    <details><summary>Bayilik almak istiyorum, ne yapmalıyım?</summary><p>Instagram’dan ya da WhatsApp’tan bize yaz, seninle iletişime geçelim.</p></details>
+  </div>
+</section>
+
+<section class="bayi">
+  <div class="wrap">
+    <h2>Bayimiz ol</h2>
+    <p>Hekim Lokman’ı kendi bölgende satmak ister misin? Bize yaz, konuşalım.</p>
+    <div class="btns" style="animation:none">
+      <a class="btn main" href="https://wa.me/+905538127301">WhatsApp’tan yaz</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="siparis">
+  <div class="wrap">
+    <h2>Sipariş ve sorular</h2>
+    <p>Sipariş vermek ya da bayilik sormak için bize yaz.</p>
+    <div class="btns" style="animation:none">
+      <!-- Aşağıdaki bağlantıları kendi Instagram ve e-posta adresinle değiştir -->
+      <a class="btn main" href="https://www.instagram.com/hekimsalgam?avpt=ODJrb3Q1OXp4cGp1">Instagram’dan yaz</a>
+      <a class="btn" href="mailto:hekimsalgam@gmail.com">E-posta gönder</a>
+      <a class="btn main" href="https://www.instagram.com/tavimli?lqvp=eHcyMTkyZGl6NTJk">Sitenin yapımcısı</a>
+      <a class="btn" href="https://wa.me/+905538127301">WHATSAPP'TAN İLETİŞİM KUR</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Hekim Lokman. Tüm hakları saklıdır.</footer>
+
+<footer class="maker">© YAPIMCI: YUSUF BİNGÖL <img src="data:image/png;base64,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" alt="Onaylı hesap" class="badge"></footer>
+
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hd=document.querySelector('header'),pg=document.querySelector('.prog'),st=document.querySelector('.stage');
+  if(!rm&&'IntersectionObserver' in window){
+    var els=document.querySelectorAll('section h2,section p,.card,.steps li,.faq details,dl>div,section .btns');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){
+      var i=Array.prototype.indexOf.call(el.parentElement.children,el);
+      el.style.setProperty('--d',(Math.min(i,5)*90)+'ms');
+      el.classList.add('rv');io.observe(el);
+    });
+  }
+  var ty=0,tx=0,ry=0,rx=0,cy=0,cry=0,crx=0,ticking=false;
+  function frame(){
+    var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    if(pg)pg.style.transform='scaleX('+(h>0?y/h:0)+')';
+    if(hd)hd.classList.toggle('scrolled',y>30);
+    ty=Math.min(y,innerHeight)*.34;
+    cy+=(ty-cy)*.12;cry+=(ry-cry)*.1;crx+=(rx-crx)*.1;
+    if(st&&!rm)st.style.transform='translate3d(0,'+cy.toFixed(1)+'px,0) rotateX('+crx.toFixed(2)+'deg) rotateY('+cry.toFixed(2)+'deg) rotateZ('+(cy*.07).toFixed(2)+'deg)';
+    if(Math.abs(ty-cy)>.1||Math.abs(ry-cry)>.05||Math.abs(rx-crx)>.05){requestAnimationFrame(frame)}else{ticking=false}
+  }
+  function kick(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',kick);
+  if(!rm){
+    addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      ry=(e.clientX/innerWidth-.5)*34;rx=(e.clientY/innerHeight-.5)*-26;kick();
+    },{passive:true});
+  }
+  var dim=document.createElement('div');dim.className='dim';document.body.appendChild(dim);
+  var cur=null;
+  function openPop(el){
+    if(cur)closePop();
+    var r=el.getBoundingClientRect();
+    var k=Math.max(1.15,Math.min(1.8,innerWidth*.88/r.width,innerHeight*.7/r.height));
+    var dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+r.height/2);
+    el.classList.add('popped');
+    el.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')';
+    dim.classList.add('on');document.documentElement.style.overflow='hidden';
+    cur=el;
+  }
+  function closePop(){
+    if(!cur)return;var el=cur;cur=null;
+    el.style.transform='';dim.classList.remove('on');document.documentElement.style.overflow='';
+    setTimeout(function(){el.classList.remove('popped')},700);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.card,.steps li,dl>div');
+    if(t&&(!t.classList.contains('rv')||t.classList.contains('in'))){t===cur?closePop():openPop(t)}
+    else if(cur)closePop();
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+  kick();
+})();
+</script>
+</body>
+</html>

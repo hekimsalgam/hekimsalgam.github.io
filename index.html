@@ -257,6 +257,47 @@ nav .loginbtn:hover{background:var(--gold);color:var(--base);transform:scale(1.0
 .am .msg.err{display:block;background:rgba(201,58,34,.2);border:1px solid rgba(201,58,34,.6)}
 .am .msg.ok{display:block;background:rgba(80,170,110,.18);border:1px solid rgba(80,170,110,.6)}
 .am [data-v]{display:none}.am [data-v].on{display:block}
+
+/* ===== Boy seçici (5 L / 2,5 L / 1 L) ===== */
+.bx{background:#2a1038;overflow:hidden;--c:#d6a83c}
+.bx .wrap{max-width:560px}
+.bx-top{display:flex;justify-content:flex-end}
+.bx-cart{font:500 .95rem var(--sans);color:var(--base);background:var(--cream);border:0;border-radius:999px;padding:.6rem 1.1rem;cursor:pointer;transition:transform .3s var(--spring)}
+.bx-cart:active{transform:scale(.92)}
+.bx-cart.pop{animation:bxpop .5s var(--spring)}
+@keyframes bxpop{40%{transform:scale(1.18)}}
+.bx h2{text-align:center;margin:1.2rem 0 1.8rem;line-height:1.02;font-size:clamp(2rem,9vw,3.4rem)}
+.bx h2 span{display:block}
+.bx h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.bx-meta{display:flex;align-items:center;gap:.8rem;font-size:.85rem;font-weight:500;opacity:.9;letter-spacing:.06em}
+.bx-meta i{flex:1;border-top:1px dashed rgba(243,233,210,.35)}
+.bx-name{text-align:center;font:clamp(2rem,8vw,2.8rem)/1.1 var(--serif);color:var(--cream);margin-top:.7rem}
+.bx-stage{position:relative;width:min(88vw,430px);aspect-ratio:1/.98;margin:.5rem auto 0;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.bx-ring{position:absolute;width:86%;aspect-ratio:1;left:7%;bottom:7%;border-radius:50%;background:var(--c);transition:background .6s}
+.bx-ghost{position:absolute;left:0;right:0;bottom:17%;text-align:center;font:clamp(110px,36vw,190px)/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(243,233,210,.15);pointer-events:none}
+.bx-bw{position:relative;width:58%;z-index:2}
+.bx-bt{transform:scale(var(--s,1));transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.bx-bt svg{display:block;width:100%;height:auto;overflow:visible}
+.bx-w1{animation:bxwv 3.2s linear infinite}
+.bx-w2{animation:bxwv 5s linear infinite reverse}
+@keyframes bxwv{to{transform:translateX(-100px)}}
+.bx-b{animation:bxrise 4s ease-in infinite;opacity:0}
+@keyframes bxrise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-130px);opacity:0}}
+.bx-row{display:flex;align-items:center;justify-content:space-between;margin-top:-26px;position:relative;z-index:3}
+.bx-arr{width:64px;height:64px;border-radius:50%;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--base);transition:transform .25s var(--spring),background .6s}
+.bx-arr:active{transform:scale(.86)}
+.bx-a1{background:var(--c)}
+.bx-a2{background:var(--cream)}
+.bx-buy{font:1.15rem var(--serif);background:var(--cream);color:var(--base);border:0;border-radius:14px;padding:.95rem 1.3rem;cursor:pointer;display:flex;gap:.8rem;align-items:center;transition:transform .25s var(--spring)}
+.bx-buy:active{transform:scale(.93)}
+.bx-buy em{font-style:normal;opacity:.35}
+.bx-note{text-align:center;margin-top:1.2rem;font-size:.98rem;opacity:.85;max-width:none!important}
+.bx-dots{display:flex;justify-content:center;gap:.8rem;margin-top:1.1rem}
+.bx-dots button{width:20px;height:20px;border-radius:50%;border:2px solid var(--k);background:transparent;cursor:pointer;transition:background .3s,transform .4s var(--spring)}
+.bx-dots button.on{background:var(--k);transform:scale(1.25)}
+.bx-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--cream);color:var(--base);padding:.8rem 1.2rem;border-radius:14px;font-weight:500;transition:transform .5s var(--spring);z-index:30;white-space:nowrap}
+.bx-toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.bx *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -329,6 +370,55 @@ nav .loginbtn:hover{background:var(--gold);color:var(--base);transform:scale(1.0
       <div><dt>Soğuk servis</dt><dd>Buzlu bardakta ya da buz gibi şişeden.</dd></div>
     </dl>
   </div>
+</section>
+
+<section class="bx" id="boylar" aria-label="Şalgam boyları">
+  <div class="wrap">
+    <div class="bx-top"><button type="button" class="bx-cart" id="bxCart">WhatsApp’a gönder · Sepet(<span id="bxCc">0</span>)</button></div>
+    <h2><span class="o">Şalgam o kadar iyi ki</span><span>kebap kıskanır</span></h2>
+
+    <div class="bx-meta"><span id="bxMl">5 LİTRE</span><i></i><span id="bxMr">BÜYÜK BOY</span></div>
+    <div class="bx-name" id="bxNm">Büyük boy</div>
+
+    <div class="bx-stage" id="bxStage">
+      <div class="bx-ring"></div>
+      <div class="bx-ghost" id="bxGh">5L</div>
+      <div class="bx-bw" id="bxBw"><div class="bx-bt" id="bxBt">
+        <svg viewBox="0 0 200 300" role="img" aria-label="Hekim Lokman acılı şalgam suyu şişesi">
+          <defs>
+            <clipPath id="bxcp"><path d="M60 60Q60 52 84 52H116Q140 52 140 60L152 90Q160 110 160 140V270Q160 290 140 290H60Q40 290 40 270V140Q40 110 48 90Z"/></clipPath>
+            <linearGradient id="bxlq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3318f"/><stop offset="1" stop-color="#4b1768"/></linearGradient>
+          </defs>
+          <rect x="78" y="4" width="44" height="26" rx="6" fill="#d6a83c"/>
+          <rect x="84" y="28" width="32" height="26" fill="#d9c9e8" opacity=".55"/>
+          <path d="M60 60Q60 52 84 52H116Q140 52 140 60L152 90Q160 110 160 140V270Q160 290 140 290H60Q40 290 40 270V140Q40 110 48 90Z" fill="#e9dcf5" opacity=".35"/>
+          <g clip-path="url(#bxcp)">
+            <rect x="30" y="100" width="150" height="200" fill="url(#bxlq)"/>
+            <g class="bx-w2" opacity=".5"><path transform="translate(-60 96)" d="M0 0Q25 -10 50 0T100 0T150 0T200 0T250 0T300 0V30H0Z" fill="#c25ab0"/></g>
+            <g class="bx-w1"><path transform="translate(-60 102)" d="M0 0Q25 -10 50 0T100 0T150 0T200 0T250 0T300 0V30H0Z" fill="url(#bxlq)"/></g>
+            <circle class="bx-b" cx="70" cy="270" r="4" fill="#fff" style="animation-delay:0s"/>
+            <circle class="bx-b" cx="110" cy="280" r="3" fill="#fff" style="animation-delay:1.3s"/>
+            <circle class="bx-b" cx="135" cy="265" r="5" fill="#fff" style="animation-delay:2.4s"/>
+            <circle class="bx-b" cx="90" cy="285" r="2.5" fill="#fff" style="animation-delay:3.1s"/>
+          </g>
+          <rect x="52" y="150" width="96" height="96" rx="10" fill="#f3e9d2"/>
+          <text x="100" y="176" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="13" fill="#1a0a25" textLength="80" lengthAdjust="spacingAndGlyphs">HEKİM LOKMAN</text>
+          <text x="100" y="220" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="38" fill="#7a2a8f" id="bxLb">5 L</text>
+          <text x="100" y="238" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="500" font-size="8.5" fill="#1a0a25">ACILI ŞALGAM SUYU</text>
+          <path d="M52 100Q46 140 50 250" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>
+        </svg>
+      </div></div>
+    </div>
+
+    <div class="bx-row">
+      <button type="button" class="bx-arr bx-a1" id="bxPv" aria-label="Önceki boy">←</button>
+      <button type="button" class="bx-buy" id="bxBuy">Sepete ekle <em>|</em> <span id="bxPr">200</span> TL</button>
+      <button type="button" class="bx-arr bx-a2" id="bxNx" aria-label="Sonraki boy">→</button>
+    </div>
+    <div class="bx-note" id="bxNt">Kalabalık sofralar ve aile günleri için.</div>
+    <div class="bx-dots" id="bxDots"></div>
+  </div>
+  <div class="bx-toast" id="bxToast" role="status"></div>
 </section>
 
 <section class="serve" id="yaninda">
@@ -620,6 +710,72 @@ if(auth) onAuthStateChanged(auth,setBtn);
       .catch(function(e){openAm('reset');msg('err',trErr(e))});
     history.replaceState(null,'',location.pathname+location.hash);
   }
+})();
+</script>
+<script>
+(function(){
+  var D=[
+    {n:'Büyük boy',u:'BÜYÜK BOY',l:'5 LİTRE',k:'5 L',g:'5L',w:'5 litre',p:200,s:1,c:'#d6a83c',t:'Kalabalık sofralar ve aile günleri için.'},
+    {n:'Orta boy',u:'ORTA BOY',l:'2,5 LİTRE',k:'2,5 L',g:'2,5L',w:'2,5 litre',p:100,s:.8,c:'#e0502f',t:'Haftalık evin şalgamı, ideal boy.'},
+    {n:'Küçük boy',u:'KÜÇÜK BOY',l:'1 LİTRE',k:'1 L',g:'1L',w:'1 litre',p:75,s:.62,c:'#b565d8',t:'Denemek ya da yanına almak için.'}
+  ];
+  var WA='905538127301';
+  function $(id){return document.getElementById(id)}
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cur=0,busy=false,shown=D[0].p,qty=[0,0,0],tt;
+  var sec=$('boylar'),bw=$('bxBw'),bt=$('bxBt');
+  $('bxDots').innerHTML=D.map(function(d,i){return '<button type="button" style="--k:'+d.c+'" aria-label="'+d.n+'" data-i="'+i+'"></button>'}).join('');
+  var dots=[].slice.call(document.querySelectorAll('#bxDots button'));
+  function paint(){
+    var d=D[cur];
+    sec.style.setProperty('--c',d.c);
+    bt.style.setProperty('--s',d.s);
+    $('bxLb').textContent=d.k;$('bxGh').textContent=d.g;$('bxMl').textContent=d.l;$('bxMr').textContent=d.u;
+    $('bxNm').textContent=d.n;$('bxNt').textContent=d.t;
+    dots.forEach(function(b,i){b.classList.toggle('on',i===cur)});
+  }
+  function count(to){
+    var from=shown,t0=performance.now(),dur=RM?1:700;
+    (function f(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);$('bxPr').textContent=shown;if(k<1)requestAnimationFrame(f)})(t0);
+  }
+  async function go(i,dir){
+    if(busy||i===cur)return;busy=true;
+    var X=dir*130,R=dir*16,m=RM?0:1;
+    count(D[i].p);
+    await bw.animate([{transform:'translateX(0) rotate(0)',opacity:1},{transform:'translateX('+(-X)+'px) rotate('+(-R)+'deg)',opacity:0}],{duration:360*m,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'}).finished;
+    cur=i;paint();
+    await bw.animate([{transform:'translateX('+X+'px) rotate('+R+'deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],{duration:700*m,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'both'}).finished;
+    bw.getAnimations().forEach(function(a){a.cancel()});busy=false;
+  }
+  function next(){go((cur+1)%D.length,1)}
+  function prev(){go((cur+D.length-1)%D.length,-1)}
+  $('bxNx').onclick=next;$('bxPv').onclick=prev;
+  dots.forEach(function(b){b.onclick=function(){var i=+b.dataset.i;go(i,i>cur?1:-1)}});
+  var sx=null,st=$('bxStage');
+  st.addEventListener('pointerdown',function(e){sx=e.clientX});
+  st.addEventListener('pointermove',function(e){if(sx===null||busy)return;var dx=e.clientX-sx;bw.style.transform='translateX('+(dx*.5)+'px) rotate('+(dx*.06)+'deg)'});
+  function end(e){
+    if(sx===null)return;var dx=e.clientX-sx;sx=null;
+    if(Math.abs(dx)>50){bw.style.transform='';dx<0?next():prev()}
+    else{bw.animate([{transform:bw.style.transform||'none'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.34,1.56,.64,1)'});bw.style.transform=''}
+  }
+  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);st.addEventListener('pointerleave',end);
+  function toast(msg){var t=$('bxToast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2200)}
+  function total(){return qty.reduce(function(a,q,i){return a+q*D[i].p},0)}
+  $('bxBuy').onclick=function(){
+    qty[cur]++;
+    $('bxCc').textContent=qty.reduce(function(a,b){return a+b},0);
+    var b=$('bxCart');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+    bt.animate([{transform:'scale('+D[cur].s+') translateY(0)'},{transform:'scale('+D[cur].s+') translateY(-22px) rotate(-4deg)'},{transform:'scale('+D[cur].s+') translateY(0)'}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'});
+    toast(D[cur].w+' şalgam sepete eklendi');
+  };
+  $('bxCart').onclick=function(){
+    if(!total()){toast('Sepetin boş, önce bir boy ekle');return}
+    var lines=D.map(function(d,i){return qty[i]?('- '+d.w+' x'+qty[i]+' = '+(qty[i]*d.p)+' TL'):''}).filter(Boolean);
+    var msg='Merhaba, Hekim Lokman şalgam sipariş vermek istiyorum:\n'+lines.join('\n')+'\nToplam: '+total()+' TL';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  };
+  paint();$('bxPr').textContent=D[0].p;
 })();
 </script>
 </body>

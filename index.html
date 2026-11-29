@@ -512,16 +512,16 @@ import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signI
 
 /* >>> Firebase konsolundan aldığın ayarları buraya yapıştır <<< */
 const firebaseConfig = {
-  apiKey: "BURAYA_API_KEY",
-  authDomain: "BURAYA_PROJE.firebaseapp.com",
-  projectId: "BURAYA_PROJE_ID",
-  appId: "BURAYA_APP_ID"
+  apiKey: "AIzaSyARPp9gW33rmIbMneFPAWKUFzD0mCINGhs",
+  authDomain: "hekimsalgam-d36cd.firebaseapp.com",
+  projectId: "hekimsalgam-d36cd",
+  appId: "1:1082564763444:web:c5020cc45a4cffefe94f61"
 };
 
 var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
 var am=$('#am'), btn=$('#loginBtn'), auth=null, oob=null;
-var configured = firebaseConfig.apiKey.indexOf('BURAYA')!==0;
-if(configured){ try{ auth=getAuth(initializeApp(firebaseConfig)); auth.languageCode='tr'; setPersistence(auth,browserLocalPersistence).catch(function(){}); }catch(e){ configured=false; } }
+var configured = firebaseConfig.apiKey.indexOf('BURAYA')!==0, initErr='';
+if(configured){ try{ auth=getAuth(initializeApp(firebaseConfig)); auth.languageCode='tr'; setPersistence(auth,browserLocalPersistence).catch(function(){}); }catch(e){ configured=false; initErr=(e&&e.code)||(e&&e.message)||'bilinmeyen'; } }
 
 function view(v){
   $$('[data-v]',am).forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
@@ -555,7 +555,7 @@ function trErr(e){
   return t[c]||'Bir hata oldu, tekrar dene.';
 }
 function busy(el,on){if(el)el.disabled=on}
-function needCfg(){ if(!configured){ msg('err','Giriş sistemi henüz bağlanmadı (Firebase ayarları eksik).'); return true } return false }
+function needCfg(){ if(!configured){ msg('err',initErr?('Firebase başlatılamadı: '+initErr):'Giriş sistemi henüz bağlanmadı (Firebase ayarları eksik).'); return true } return false }
 
 btn.addEventListener('click',function(){ (auth&&auth.currentUser)?openAm('account'):openAm('login') });
 $('#amX').addEventListener('click',closeAm);
